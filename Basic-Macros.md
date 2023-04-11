@@ -6,8 +6,8 @@ _Compiler instructions will likly not change_
 - Macros are declared / stated with `#macro`
   > everything that follows `#macro` will be the macro / instruction that is the macro  
   > everything that follows `#macro` is a pattern for calling / using the macro see #Basic Macro Patterns
-- Macros need to be closed of with `#macro`
-- Everything betwen `#macro` and `#macro` will be the code that it is replaced with at compiletime
+- Macros need to be closed of with `#endmacro`
+- Everything betwen `#macro` and `#endmacro` will be the code that it is replaced with at compiletime
 
 # Basic Macro Patterns
 - A pattern consists of literal parts that are the same with every usage of the macro  
