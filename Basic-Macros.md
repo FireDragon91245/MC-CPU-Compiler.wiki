@@ -22,13 +22,18 @@ _Compiler instructions will likly not change_
 - If a argument is prefixed with `%` it must be 1 of the types listet above
 - The arguments can be referenced inside the macro by thair index, look at the example what i mean
 ```c++
-// the literal part is "clear" folowed by the first (%1) argument of type "address"
+// the literal part is "clear" folowed by the first (%1) argument of type "register"
 #macro clear %register
 // %1 references the value of the first argument %address
 load %1, 0
 #endmacro
 ```
 - this macro would be used like so `clear &r1` and at compiletime replaced with `load &r1, 0`
+
+# Comments & Macros
+- Lines with a `//` as comment will completly be ignored and will not be copyed to the output file
+- If you want to also keep the comment as the macro is resolved use `#comment` and the comment will be copyed to the output file
+- See # Compiler Basics Wiki page for output file
 
 # Examples
 ```c++
