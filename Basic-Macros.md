@@ -23,21 +23,22 @@ _Compiler instructions will likly not change_
 - The arguments can be referenced inside the macro by thair index, look at the example what i mean
 ```c++
 // the literal part is "clear" folowed by the first (%1) argument of type "address"
-#macro clear %address
+#macro clear %register
 // %1 references the value of the first argument %address
-mov %1, 0
+load %1, 0
 #endmacro
 ```
-- this macro would be used like so `clear *0x1` and at compiletime replaced with `mov *0x1, 0`
+- this macro would be used like so `clear &r1` and at compiletime replaced with `load &r1, 0`
 
 # Examples
-_Instruction will 100% change_
 ```c++
-// imaginary instruction standing for "Jump equal smaler register intermidiat" (<=)
-#macro jmpesri %label, %register, %register, %number
-load %3, %4
-sub %2, %3
-jmpz %1
-jmpp %1
+#macro XOR %register, %register, %register, %register
+CPY %0, %2
+CPY %1, %3
+NOT %2
+NOT %3
+AND %0, %3
+AND %2, %1
+OR %0, %2
 #endmacro
 ```
